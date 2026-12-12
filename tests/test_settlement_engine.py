@@ -44,6 +44,21 @@ def test_partial_participants_use_only_their_shares():
     }
 
 
+def test_paise_remainders_go_to_earlier_participants():
+    expenses = [
+        {
+            "payer": "Asha",
+            "amount": "1.01",
+            "participants": ["Dev", "Rhea", "Asha"],
+        }
+    ]
+    assert balances_for(expenses, ["Dev", "Rhea", "Asha"]) == {
+        "Dev": -34,
+        "Rhea": -34,
+        "Asha": 68,
+    }
+
+
 def test_one_rupee_across_three_people_gives_remainders_to_earlier_names():
     expenses = [
         {

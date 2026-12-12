@@ -62,7 +62,11 @@ def get_group(group_id):
         "SELECT name FROM members WHERE group_id = ? ORDER BY position", (group_id,)
     ).fetchall()
     conn.close()
-    return {"id": row["id"], "name": row["name"], "participants": [item["name"] for item in members]}
+    return {
+        "id": row["id"],
+        "name": row["name"],
+        "participants": [item["name"] for item in members],
+    }
 
 
 def insert_expense(group_id, payer, amount, description, participants):

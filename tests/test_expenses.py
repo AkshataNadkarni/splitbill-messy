@@ -216,3 +216,30 @@ def test_negative_and_malformed_amounts_return_validation_errors(tmp_path, monke
             json={"payer": "Asha", "amount": amount, "description": "cab"},
         )
         assert response.status_code in (400, 422)
+
+
+def test_summary_endpoint_reports_settlement(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPLITBILL_DB", os.path.join(tmp_path, "test.db"))
+    monkeypatch.setenv("SPLITBILL_CURRENCY", "INR")
+    client = TestClient(create_app())
+
+    assert client.get("/groups/999/summary").status_code == 404
+    created = client.post(
+        "/groups",
+        json={"name": "Dinner", "participants": ["Asha", "Dev"]},
+    )
+    group_id = created.json()["id"]
+    expense = client.post(
+        f"/groups/{group_id}/expenses",
+        json={
+            "payer": "Asha",
+            "amount": "10.00",
+            "description": "dinner",
+            "participants": ["Asha", "Dev"],
+        },
+    )
+
+    assert expense.status_code == 201
+    summary = client.get(f"/groups/{group_id}/summary")
+    assert summary.status_code == 200
+    assert summary.json() == {"summary": "Dinner | Dev pays Asha INR 5.00"}

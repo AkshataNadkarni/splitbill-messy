@@ -22,9 +22,19 @@ def _check_expense(payload, members):
     raw_amount = payload.get("amount")
     amount_paise = parse_rupees(raw_amount)
     amount_text = format_rupees(amount_paise)
+    description = _check_description(payload)
+    participants = _check_participants(payload, members)
+    return payer, amount_text, description, participants
+
+
+def _check_description(payload):
     description = payload.get("description") or ""
     if not isinstance(description, str):
         raise ValueError("description")
+    return description
+
+
+def _check_participants(payload, members):
     chosen = payload.get("participants")
     if chosen is None or chosen == []:
         chosen = list(members)
@@ -37,7 +47,7 @@ def _check_expense(payload, members):
         if person in cleaned:
             raise ValueError("duplicate")
         cleaned.append(person)
-    return payer, amount_text, description, cleaned
+    return cleaned
 
 
 @router.post("/groups/{group_id}/expenses")
