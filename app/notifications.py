@@ -2,7 +2,7 @@ import os
 
 
 def format_summary(group_name, transfers):
-    currency = os.getenv("CURRENCY", "Rs")
+    currency = os.getenv("SPLITBILL_CURRENCY", "Rs")
     if not transfers:
         return group_name + " is settled"
     bits = [group_name]
