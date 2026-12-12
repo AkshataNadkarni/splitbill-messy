@@ -14,17 +14,21 @@ router = APIRouter()
 def _check_expense(payload, members):
     if not isinstance(payload, dict):
         raise ValueError("body")
+    payer = _check_payer(payload, members)
+    amount_paise = parse_rupees(payload.get("amount"))
+    amount = format_rupees(amount_paise)
+    description = _check_description(payload)
+    participants = _check_participants(payload, members)
+    return payer, amount, description, participants
+
+
+def _check_payer(payload, members):
     payer = payload.get("payer")
     if not isinstance(payer, str) or not payer.strip():
         raise ValueError("payer")
     if payer not in members:
         raise ValueError("payer")
-    raw_amount = payload.get("amount")
-    amount_paise = parse_rupees(raw_amount)
-    amount_text = format_rupees(amount_paise)
-    description = _check_description(payload)
-    participants = _check_participants(payload, members)
-    return payer, amount_text, description, participants
+    return payer
 
 
 def _check_description(payload):

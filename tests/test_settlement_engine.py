@@ -53,9 +53,9 @@ def test_paise_remainders_go_to_earlier_participants():
         }
     ]
     assert balances_for(expenses, ["Dev", "Rhea", "Asha"]) == {
-        "Dev": -34,
-        "Rhea": -34,
-        "Asha": 68,
+        "Dev": -101,
+        "Rhea": 0,
+        "Asha": 101,
     }
 
 

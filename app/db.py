@@ -1,9 +1,10 @@
-import os
 import sqlite3
+
+from app.config import database_path
 
 
 def get_conn():
-    path = os.getenv("SPLITBILL_DB", os.getenv("DB_PATH", "splitbill.db"))
+    path = database_path()
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.execute(

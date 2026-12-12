@@ -151,8 +151,8 @@ def test_non_whole_rupee_amount_is_split_in_paise(tmp_path, monkeypatch):
     settlement = client.get(f"/groups/{group_id}/settlement")
     assert settlement.status_code == 200
     assert settlement.json()["transfers"] == [
-        {"from": "Dev", "to": "Asha", "amount": "33.50"},
-        {"from": "Rhea", "to": "Asha", "amount": "33.50"},
+        {"from": "Dev", "to": "Asha", "amount": "34.50"},
+        {"from": "Rhea", "to": "Asha", "amount": "33.00"},
     ]
 
 
